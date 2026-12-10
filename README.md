@@ -2,7 +2,7 @@
 
 نقشه‌راه لینوکس در اکوسیستم Zand CE؛ از اولین بوت و شل تا سرویس‌ها، شبکه لینوکس، اسکریپت‌نویسی و ساخت یک ماشین شخصیِ امن و قابل دفاع. این مسیر مکمل **Bootcraft** (بوت، UEFI و نصب در سطح سیستم) و **Networking Roadmap** (شبکه لینوکس در مرحله ششم) است، اما مالک یک موضوع واحد است: **لینوکس روزمره و حرفه‌ای روی ماشین خودت**.
 
-**وب‌سایت:** https://shaiinarab.github.io/zand-ce-roadmap-linux/
+**وب‌سایت:** https://shaiinarab.github.io/sace-roadmap-linux/
 
 ## ایده مرکزی
 
@@ -13,10 +13,10 @@
 
 ## جایگاه در اکوسیستم Zand CE
 
-- [Bootcraft](https://shaiinarab.github.io/zand-ce-event-bootcraft/) — رویداد سیستم و زیرساخت: firmware، UEFI، دیسک و نصب؛ عمق بوت‌لودر آن‌جاست، عمق استفاده روزمره این‌جاست.
-- [Networking Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-networking/) — مرحله «شبکه لینوکس» آن مسیر را از این‌جا می‌خوانی؛ اینجا عمیق‌تر و با اسکریپت پوشش داده می‌شود.
-- [Cybersecurity](https://shaiinarab.github.io/zand-ce-hub/) — سخت‌سازی لینوکس (SSH، مجوزها، به‌روزرسانی) پیش‌نیاز عملی مسیر امنیت سایبری هاب است.
-- [Software Engineering](https://shaiinarab.github.io/zand-ce-hub/) — Git، خط فرمان و اسکریپت، زیرساخت هر برنامه‌نویس روی هر سیستم‌عاملی است.
+- [Bootcraft](https://shaiinarab.github.io/sace-event-bootcraft/) — رویداد سیستم و زیرساخت: firmware، UEFI، دیسک و نصب؛ عمق بوت‌لودر آن‌جاست، عمق استفاده روزمره این‌جاست.
+- [Networking Roadmap](https://shaiinarab.github.io/sace-roadmap-networking/) — مرحله «شبکه لینوکس» آن مسیر را از این‌جا می‌خوانی؛ اینجا عمیق‌تر و با اسکریپت پوشش داده می‌شود.
+- [Cybersecurity](https://shaiinarab.github.io/sace-hub/) — سخت‌سازی لینوکس (SSH، مجوزها، به‌روزرسانی) پیش‌نیاز عملی مسیر امنیت سایبری هاب است.
+- [Software Engineering](https://shaiinarab.github.io/sace-hub/) — Git، خط فرمان و اسکریپت، زیرساخت هر برنامه‌نویس روی هر سیستم‌عاملی است.
 
 ## خروجی مورد انتظار
 
@@ -97,4 +97,4 @@
 
 ## اتصال به اکوسیستم زند
 
-این مسیر مستقل و خودخوان است اما با نقشه‌های خواهر پیوند دارد: [Bootcraft](https://shaiinarab.github.io/zand-ce-event-bootcraft/) برای عمق بوت و نصب، [Networking Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-networking/) برای شبکه، [Web3 Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-web3/) و [FinTech Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-fintech/) برای شاخه مالی [SACE](https://shaiinarab.github.io/zand-ce-hub/)، و هاب [Zand CE](https://shaiinarab.github.io/zand-ce-hub/) به‌عنوان نقطه ورود همه مسیرها.
+این مسیر مستقل و خودخوان است اما با نقشه‌های خواهر پیوند دارد: [Bootcraft](https://shaiinarab.github.io/sace-event-bootcraft/) برای عمق بوت و نصب، [Networking Roadmap](https://shaiinarab.github.io/sace-roadmap-networking/) برای شبکه، [Web3 Roadmap](https://shaiinarab.github.io/sace-roadmap-web3/) و [FinTech Roadmap](https://shaiinarab.github.io/sace-roadmap-fintech/) برای شاخه مالی [SACE](https://shaiinarab.github.io/sace-hub/)، و هاب [Zand CE](https://shaiinarab.github.io/sace-hub/) به‌عنوان نقطه ورود همه مسیرها.
