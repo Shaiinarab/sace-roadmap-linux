@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#140f08">
-<meta name="description" content="نقشه‌راه لینوکس در اکوسیستم Zand CE؛ از نصب امن و شل تا کاربران، بسته‌ها، سرویس‌های systemd، شبکه لینوکس، اسکریپت‌نویسی و سرور آزمایشگاهی امن.">
-<meta property="og:title" content="Linux Roadmap | Zand CE Systems & Infrastructure">
+<meta name="theme-color" content="#021632">
+<meta name="description" content="نقشه‌راه لینوکس در اکوسیستم SACE؛ از نصب امن و شل تا کاربران، بسته‌ها، سرویس‌های systemd، شبکه لینوکس، اسکریپت‌نویسی و سرور آزمایشگاهی امن.">
+<meta property="og:title" content="Linux Roadmap | SACE Systems & Infrastructure">
 <meta property="og:description" content="لینوکس را حفظ نکن؛ ماشینت را بشناس. از اولین بوت تا سرور آزمایشگاهی امن.">
 <meta property="og:url" content="https://shaiinarab.github.io/sace-roadmap-linux/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://shaiinarab.github.io/sace-roadmap-linux/">
-<title>Linux Roadmap | Zand CE Systems & Infrastructure</title>
+<title>Linux Roadmap | SACE Systems & Infrastructure</title>
 <style>
-:root{color-scheme:dark;--bg:#140f08;--panel:#1f1810;--panel2:#2a2115;--line:#41331c;--text:#f4ecdd;--muted:#b3a284;--accent:#f0b429;--radius:20px}
+:root{color-scheme:dark;--bg:#021632;--panel:#1f1810;--panel2:#2a2115;--line:#41331c;--text:#f4ecdd;--muted:#b3a284;--accent:#f0b429;--radius:20px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#3a2c10 0,transparent 34rem),radial-gradient(ellipse at 8% 30%,#26331f 0,transparent 30rem),var(--bg);color:var(--text);font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,system-ui,sans-serif;line-height:1.9}
 a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
 .skip{position:absolute;top:-3rem;right:1rem;background:var(--accent);color:#1c1404;padding:8px 14px;border-radius:8px;z-index:20}.skip:focus{top:12px}
 .top{border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);padding:8px 18px;display:flex;justify-content:space-between;gap:12px}.top b{color:var(--accent);letter-spacing:.1em;direction:ltr}
-.header{position:sticky;top:0;z-index:10;background:#140f08EF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header{position:sticky;top:0;z-index:10;background:#021632EF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;direction:ltr;letter-spacing:.08em}
 .mark{width:38px;height:38px;border:1px solid var(--accent);border-radius:11px;display:grid;place-items:center;color:var(--accent);font-size:20px}
 .brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:0;text-align:right}
@@ -44,7 +44,7 @@ footer a{color:var(--accent)}
 </head>
 <body>
 <a class="skip" href="#main">پرش به محتوای اصلی</a>
-<div class="top"><span>Zand CE · Systems &amp; Infrastructure</span><b>zand-ce-roadmap-linux</b></div>
+<div class="top"><span>SACE · Systems &amp; Infrastructure</span><b>sace-roadmap-linux</b></div>
 <header class="header"><div class="wrap nav">
 <a class="brand" href="#top"><span class="mark">🐧</span><span>LINUX<small>لینوکس و ماشین شخصی</small></span></a>
 <nav class="navlinks"><a href="#roadmap">مسیر یادگیری</a><a href="#projects">پروژه‌های عملی</a><a href="#rules">قانون‌های کار</a><a href="#sources">منابع</a></nav>
@@ -63,45 +63,45 @@ footer a{color:var(--accent)}
 
 <section class="section" id="roadmap"><div class="wrap">
 <h2>مسیر یادگیری — هشت مرحله و یک پایانی</h2>
-<p class="lead">هر مرحله روی قبلی سوار می‌شود و با خروجی تمام می‌شود که بتوانی رویش انگشت بگذاری.</p>
+<p class="lead">هر مرحله روی قبلی سوار می‌شود و با خروجی تمام می‌شود که بتوانی رویش انگشت بگذاری. سطح ورود هر مرحله مشخص است: مراحل صفر و یک مبتدی‌اند، دو تا پنج میانی، شش و هفت پیشرفته.</p>
 <div class="grid">
 
-<article class="card"><p class="num">STAGE 00</p><h3>نقشه سیستم</h3>
+<article class="card"><p class="num">STAGE 00</p><h3>نقشه سیستم <span class="pill">مبتدی</span></h3>
 <p>کرنل در برابر userspace، توزیع یعنی چه، دسکتاپ در برابر سرور، و این‌که چرا اول VM.</p>
 <ul><li>نقشه یک‌صفحه‌ای ماشین نمونه</li><li>دلیل انتخاب Debian در برابر Arch</li></ul>
 <p>خروجی: یک صفحه نقشه + تصمیم مستند توزیع.</p></article>
 
-<article class="card"><p class="num">STAGE 01</p><h3>نصب و بوت امن</h3>
-<p>UEFI، پارتیشن‌بندی، swap، و قانون طلایی: backup قبل از هر تغییر برگشت‌ناپذیر.</p>
-<ul><li>نصب در VM با snapshot</li><li>برنامه بازگشت نوشته‌شده قبل از نصب فلزی</li></ul>
-<p>خروجی: نصب VM سالم با روش بازیابی مستند.</p></article>
+<article class="card"><p class="num">STAGE 01</p><h3>نصب و بوت امن <span class="pill">مبتدی تا میانی</span></h3>
+<p>زنجیره بوت از روشن‌شدن تا محیط کاربر: POST، UEFI در برابر BIOS قدیمی، Secure Boot و TPM، ترتیب بوت و NVRAM. زبان دیسک: GPT در برابر MBR، ESP، MSR، Recovery و Swap. رسانه نصب از Image معتبر با بررسی checksum، اجرای Live بدون نوشتن روی دیسک، و نصب کنترل‌شده فقط روی VM دورریختنی یا دیسک آزمایشگاهی مجاز. این مرحله ادغام رویداد سابق Bootcraft است: قانونش همان است — هیچ نصب یا تغییر بوت‌لودری روی دستگاه شخصی انجام نمی‌شود.</p>
+<ul><li>نمودار boot chain ماشین نمونه</li><li>تحلیل طرح دیسک نمونه بدون تغییر دیسک (GPT/MBR/ESP)</li><li>ساخت رسانه نصب معتبر و چک‌لیست صحت آن</li><li>نصب در VM با snapshot و برنامه بازگشت نوشته‌شده</li></ul>
+<p>خروجی: نصب VM سالم + نمودار boot chain + برنامه بازگشت مستند.</p></article>
 
-<article class="card"><p class="num">STAGE 02</p><h3>شل و فایل‌سیستم</h3>
+<article class="card"><p class="num">STAGE 02</p><h3>شل و فایل‌سیستم <span class="pill">میانی</span></h3>
 <p>bash، مسیرها، مجوزهای مسیر، لینک‌ها، و ابزارهای متنی کوچک که بزرگ‌ترین کارها را می‌کنند.</p>
 <ul><li>وظایف فایلی فقط با شل</li><li>بازی Bandit از OverTheWire تا سطح مشخص</li></ul>
 <p>خروجی: پرونده تمرین‌های شل بدون حتی یک کلیک.</p></article>
 
-<article class="card"><p class="num">STAGE 03</p><h3>کاربران و دسترسی</h3>
+<article class="card"><p class="num">STAGE 03</p><h3>کاربران و دسترسی <span class="pill">میانی</span></h3>
 <p><code>uid/gid</code>، <code>sudo</code> و اصل کمترین دسترسی؛ ماشینت نباید به هر برنامه‌ای همه‌چیز بدهد.</p>
 <ul><li>کاربر محدود در برابر root</li><li>اثبات عملیِ رد شدن دسترسی</li></ul>
 <p>خروجی: کاربر محدودی که نمی‌تواند فایل محافظت‌شده را بخواند.</p></article>
 
-<article class="card"><p class="num">STAGE 04</p><h3>بسته‌ها و به‌روزرسانی</h3>
+<article class="card"><p class="num">STAGE 04</p><h3>بسته‌ها و به‌روزرسانی <span class="pill">میانی</span></h3>
 <p>مخزن رسمی، امنیت به‌روزرسانی، و فرق بسته سیستمی با Flatpak.</p>
 <ul><li>نصب و حذف تمیز از مخزن رسمی</li><li>گزارش به‌روزرسانی‌های امنیتی معلق</li></ul>
 <p>خروجی: گزارش <code>apt list --upgradable</code> با تفسیر هر سطر.</p></article>
 
-<article class="card"><p class="num">STAGE 05</p><h3>فرآیندها و سرویس‌ها</h3>
-<p>چه چیزی در حال اجراست، <code>systemctl</code> چه می‌گوید، و <code>journalctl</code> حقیقت را کجا نگه می‌دارد.</p>
-<ul><li>ساخت یک سرویس systemd ساده</li><li>خواندن لاگ به‌جای حدس‌زدن</li></ul>
+<article class="card"><p class="num">STAGE 05</p><h3>فرآیندها و سرویس‌ها <span class="pill">میانی تا پیشرفته</span></h3>
+<p>چه چیزی در حال اجراست، <code>systemctl</code> چه می‌گوید، و <code>journalctl</code> حقیقت را کجا نگه می‌دارد. بازیابی بوت هم این‌جاست: وقتی GRUB خراب شد، از Live USB با <code>chroot</code> وارد سیستم شو، <code>grub-install</code> و <code>update-grub</code> را روی دیسک درست اجرا کن و بوت را برگردان — فقط روی VM یا دیسک آزمایشگاهی.</p>
+<ul><li>ساخت یک سرویس systemd ساده</li><li>خواندن لاگ به‌جای حدس‌زدن</li><li>سناریوی خرابی GRUB در VM و بازیابی آن</li></ul>
 <p>خروجی: سرویس شخصی با لاگ خوانده‌شده و تفسیرشده.</p></article>
 
-<article class="card"><p class="num">STAGE 06</p><h3>شبکه لینوکس</h3>
+<article class="card"><p class="num">STAGE 06</p><h3>شبکه لینوکس <span class="pill">پیشرفته</span></h3>
 <p>شبکه ماشین خودت: <code>ip</code>، <code>ss</code>، DNS و فایروال پایه؛ پایه مرحله ششم <a href="https://shaiinarab.github.io/sace-roadmap-networking/">نقشه‌راه شبکه</a>.</p>
 <ul><li>فهرست پورت‌های باز و دلیل هرکدام</li><li>قانون پایه <code>nftables</code></li></ul>
 <p>خروجی: جدول «چه کسی به چه پورتی گوش می‌دهد».</p></article>
 
-<article class="card"><p class="num">STAGE 07</p><h3>اسکریپت و اتوماسیون</h3>
+<article class="card"><p class="num">STAGE 07</p><h3>اسکریپت و اتوماسیون <span class="pill">پیشرفته</span></h3>
 <p>bash امن با <code>set -euo pipefail</code>، idempotency، و dotfiles در Git.</p>
 <ul><li>اسکریپت backup با لاگ</li><li>تست بازیابی واقعی، نه ادعا</li></ul>
 <p>خروجی: اسکریپت زمان‌دار + بازیابی اثبات‌شده.</p></article>
@@ -128,6 +128,7 @@ footer a{color:var(--accent)}
 <section class="section" id="rules"><div class="wrap">
 <h2>قانون‌های کار در این مسیر</h2>
 <div class="grid">
+<article class="card"><h3>هیچ بوت‌لودری روی دستگاه شخصی</h3><p>نصب، پارتیشن و تغییر GRUB فقط روی VM دورریختنی یا دیسک آزمایشگاهی دانشگاهی با مجوز و تأیید ناظر دوم. دستگاه شخصی فقط مشاهده و یادداشت.</p></article>
 <article class="card"><h3>VM اول، فلز بعد</h3><p>هر آزمایش روی ماشین مجازی با snapshot. مهاجرت به نصب واقعی فقط با backup کامل و برنامه بازگشت.</p></article>
 <article class="card"><h3>منبع را بخوان</h3><p><code>man</code> همان دستور است؛ عادت به خواندنش نصف مسیر است. حدس‌زدن بدون خواندن خطا ممنوع.</p></article>
 <article class="card"><h3>هر ادعا با خروجی</h3><p>«کار می‌کند» یعنی یک خروجی دستور که اثباتش کند: وضعیت سرویس، پاسخ <code>curl</code>، یا خط لاگ.</p></article>
@@ -144,6 +145,6 @@ footer a{color:var(--accent)}
 </div></div></section>
 </main>
 
-<footer><div class="wrap">Zand CE · <a href="https://shaiinarab.github.io/sace-hub/">هاب Zand CE</a> · <a href="https://github.com/Shaiinarab/sace-roadmap-linux">مخزن در GitHub</a> · خواهر: <a href="https://shaiinarab.github.io/sace-roadmap-networking/">Networking</a> · <a href="https://shaiinarab.github.io/sace-event-bootcraft/">Bootcraft</a></div></footer>
+<footer><div class="wrap">SACE · <a href="https://shaiinarab.github.io/sace-hub/">هاب SACE</a> · <a href="https://github.com/Shaiinarab/sace-roadmap-linux">مخزن در GitHub</a> · خواهرها: <a href="https://shaiinarab.github.io/sace-roadmap-networking/">Networking</a>، <a href="https://shaiinarab.github.io/sace-roadmap-windows/">Windows</a>، <a href="https://shaiinarab.github.io/sace-roadmap-special-ops/">Special Ops</a></div></footer>
 </body>
 </html>

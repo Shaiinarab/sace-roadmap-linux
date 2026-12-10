@@ -1,6 +1,6 @@
 # Linux Roadmap — Own the Machine
 
-نقشه‌راه لینوکس در اکوسیستم Zand CE؛ از اولین بوت و شل تا سرویس‌ها، شبکه لینوکس، اسکریپت‌نویسی و ساخت یک ماشین شخصیِ امن و قابل دفاع. این مسیر مکمل **Bootcraft** (بوت، UEFI و نصب در سطح سیستم) و **Networking Roadmap** (شبکه لینوکس در مرحله ششم) است، اما مالک یک موضوع واحد است: **لینوکس روزمره و حرفه‌ای روی ماشین خودت**.
+نقشه‌راه لینوکس در اکوسیستم SACE؛ از اولین بوت و شل تا سرویس‌ها، شبکه لینوکس، اسکریپت‌نویسی و ساخت یک ماشین شخصیِ امن و قابل دفاع. این مسیر مکمل **Networking Roadmap** (شبکه لینوکس در مرحله ششم) است، اما مالک یک موضوع واحد است: **لینوکس روزمره و حرفه‌ای روی ماشین خودت**. آموزش بوت و نصب Bootcraft اکنون در مرحله «نصب و بوت امن» این مسیر ادغام شده است.
 
 **وب‌سایت:** https://shaiinarab.github.io/sace-roadmap-linux/
 
@@ -11,9 +11,7 @@
 - **قانون اول — اول ماشین مجازی، بعد ماشین واقعی.** همه آزمایش‌های خطرناک (پارتیشن، فایروال، سرویس) روی VM با snapshot انجام می‌شود؛ مهاجرت به نصب روی فلز واقعی فقط با backup کامل و برنامه بازگشت.
 - **قانون دوم — هر ادعا با خروجی.** «این سرویس کار می‌کند» یعنی یک دستور که اثباتش کند: `systemctl status`، پاسخ `curl`، یا خط لاگ.
 
-## جایگاه در اکوسیستم Zand CE
-
-- [Bootcraft](https://shaiinarab.github.io/sace-event-bootcraft/) — رویداد سیستم و زیرساخت: firmware، UEFI، دیسک و نصب؛ عمق بوت‌لودر آن‌جاست، عمق استفاده روزمره این‌جاست.
+## جایگاه در اکوسیستم SACE
 - [Networking Roadmap](https://shaiinarab.github.io/sace-roadmap-networking/) — مرحله «شبکه لینوکس» آن مسیر را از این‌جا می‌خوانی؛ اینجا عمیق‌تر و با اسکریپت پوشش داده می‌شود.
 - [Cybersecurity](https://shaiinarab.github.io/sace-hub/) — سخت‌سازی لینوکس (SSH، مجوزها، به‌روزرسانی) پیش‌نیاز عملی مسیر امنیت سایبری هاب است.
 - [Software Engineering](https://shaiinarab.github.io/sace-hub/) — Git، خط فرمان و اسکریپت، زیرساخت هر برنامه‌نویس روی هر سیستم‌عاملی است.
@@ -35,11 +33,11 @@
 | مرحله | موضوع‌ها | تمرین / خروجی |
 |---|---|---|
 | ۰ — نقشه سیستم | کرنل در برابر userspace، توزیع چیست، دسکتاپ در برابر سرور، VM در برابر فلز | نقشه یک‌صفحه‌ای ماشین نمونه و دلیل انتخاب توزیع |
-| ۱ — نصب و بوت امن | UEFI در برابر Legacy، پارتیشن‌بندی، swap، رمزنگاری دیسک (مفهوم)، backup قبل از نصب | نصب در VM با snapshot و برنامه بازگشت نوشته‌شده |
+| ۱ — نصب و بوت امن (سطح: مبتدی تا میانی) | زنجیره بوت (POST/UEFI/Secure Boot/TPM/NVRAM)، GPT در برابر MBR و نقش ESP، پارتیشن‌بندی و swap، رمزنگاری دیسک (مفهوم)، رسانه نصب با checksum و محیط Live، قوانین ایمنی Bootcraft: اجرا فقط روی VM/disposable یا دیسک آزمایشگاهی با مجوز و ناظر دوم — هیچ نوشتن روی دستگاه شخصی | نمودار boot chain + تحلیل طرح دیسک نمونه + نصب در VM با snapshot و برنامه بازگشت نوشته‌شده |
 | ۲ — شل و فایل‌سیستم | bash، مسیرها، `ls/cd/cp/mv`، مجوزهای rwx، لینک نمادین، `find/grep/awk` در حد نیاز | انجام مجموعه وظایف فایلی فقط با شل؛ Bandit (OverTheWire) تا سطح مشخص |
 | ۳ — کاربران و دسترسی | `uid/gid`، `/etc/passwd` در برابر `shadow`، `sudo` و `sudoers`، اصل کمترین دسترسی | ساخت کاربر محدود و اثبات این‌که به فایل محافظت‌شده دسترسی ندارد |
 | ۴ — بسته‌ها و به‌روزرسانی | APT و مخزن رسمی (Debian/Ubuntu)، `/etc/apt/sources.list`، به‌روزرسانی امنیتی، Flatpak در برابر بسته سیستمی | نصب و حذف یک ابزار از مخزن رسمی؛ گزارش `apt list --upgradable` |
-| ۵ — فرآیندها و سرویس‌ها | `ps/top`، مفهوم PID، systemd، `systemctl`، `journalctl`، تایمر و cron | ساخت یک سرویس ساده و خواندن لاگ آن |
+| ۵ — فرآیندها، سرویس‌ها و بازیابی بوت | `ps/top`، مفهوم PID، systemd، `systemctl`، `journalctl`، تایمر و cron؛ بازیابی GRUB از Live USB (chroot، `grub-install`، `update-grub`) در VM آزمایشگاهی | ساخت یک سرویس ساده، خواندن لاگ آن + سناریوی خرابی GRUB و بازیابی مستند |
 | ۶ — شبکه لینوکس | `ip addr/route`، `ss -tlnp`، DNS و `/etc/resolv.conf`، SSH کلاینتی، فایروال `nftables` در حد پایه | نمایش پورت‌های باز ماشین و توضیح هرکدام |
 | ۷ — اسکریپت و اتوماسیون | bash scripting، متغیر و خطایابی (`set -euo pipefail`)، idempotency، اسکریپت backup، dotfiles در Git | یک اسکریپت backup زمان‌بندی‌شده با لاگ و تست بازیابی |
 | پایانی — سرور آزمایشگاهی امن | جمع‌بندی: نصب تمیز، کاربر محدود، SSH فقط با کلید، فایروال، یک سرویس، backup و گزارش لاگ | سرور آزمایشگاهی مستند با چک‌لیست سخت‌سازی |
@@ -80,6 +78,16 @@
 
 ابزار پولی شرط ورود نیست؛ همه مراحل با توزیع‌های رایگان و ماشین مجازی روی لپ‌تاپ معمولی انجام می‌شوند.
 
+## سطح‌بندی مسیر
+
+| مرحله | سطح ورود | چرا این سطح |
+|---|---|---|
+| ۰ — نقشه سیستم | مبتدی | بدون پیش‌نیاز فنی؛ فقط شناخت ماشین |
+| ۱ — نصب و بوت امن | مبتدی تا میانی | مفاهیم بوت فیزیکی است ولی زیر نظر VM امن انجام می‌شود |
+| ۲ تا ۴ — شل، دسترسی، بسته‌ها | میانی | نیاز به راحتی با دستور و خط فرمان |
+| ۵ تا ۷ — سرویس، شبکه، اسکریپت | میانی تا پیشرفته | نیاز به فهم لاگ، پورت و اتوماسیون |
+| پایانی — سرور آزمایشگاهی امن | پیشرفته | خروجی نهایی؛ ترکیب همه مراحل |
+
 ## مرزبندی و ایمنی
 
 - برنامه آموزشی است؛ نه پشتیبانی حرفه‌ای و نه خدمات مدیریت سیستم برای دیگران.
@@ -95,6 +103,6 @@
 
 فایل سایت در `index.html` است و با workflow با نام **Deploy static roadmap to GitHub Pages** روی هر push به `main` به‌روزرسانی می‌شود.
 
-## اتصال به اکوسیستم زند
+## اتصال به اکوسیستم SACE
 
-این مسیر مستقل و خودخوان است اما با نقشه‌های خواهر پیوند دارد: [Bootcraft](https://shaiinarab.github.io/sace-event-bootcraft/) برای عمق بوت و نصب، [Networking Roadmap](https://shaiinarab.github.io/sace-roadmap-networking/) برای شبکه، [Web3 Roadmap](https://shaiinarab.github.io/sace-roadmap-web3/) و [FinTech Roadmap](https://shaiinarab.github.io/sace-roadmap-fintech/) برای شاخه مالی [SACE](https://shaiinarab.github.io/sace-hub/)، و هاب [Zand CE](https://shaiinarab.github.io/sace-hub/) به‌عنوان نقطه ورود همه مسیرها.
+این مسیر مستقل و خودخوان است اما با نقشه‌های خواهر پیوند دارد: [Networking Roadmap](https://shaiinarab.github.io/sace-roadmap-networking/) برای شبکه، [Web3 Roadmap](https://shaiinarab.github.io/sace-roadmap-web3/) و [FinTech Roadmap](https://shaiinarab.github.io/sace-roadmap-fintech/) برای شاخه مالی [SACE](https://shaiinarab.github.io/sace-hub/)، و [Windows Roadmap](https://shaiinarab.github.io/sace-roadmap-windows/) و [Special Ops](https://shaiinarab.github.io/sace-roadmap-special-ops/) برای زیرساخت و عملیات؛ بوت و نصب (Bootcraft سابق) در مرحله ۱ این مسیر ادغام شده است. هاب [SACE](https://shaiinarab.github.io/sace-hub/) نقطه ورود همه مسیرها است.
