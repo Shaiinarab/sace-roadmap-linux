@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#140f08">
+<meta name="description" content="نقشه‌راه لینوکس در اکوسیستم Zand CE؛ از نصب امن و شل تا کاربران، بسته‌ها، سرویس‌های systemd، شبکه لینوکس، اسکریپت‌نویسی و سرور آزمایشگاهی امن.">
+<meta property="og:title" content="Linux Roadmap | Zand CE Systems & Infrastructure">
+<meta property="og:description" content="لینوکس را حفظ نکن؛ ماشینت را بشناس. از اولین بوت تا سرور آزمایشگاهی امن.">
+<meta property="og:url" content="https://shaiinarab.github.io/zand-ce-roadmap-linux/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://shaiinarab.github.io/zand-ce-roadmap-linux/">
+<title>Linux Roadmap | Zand CE Systems & Infrastructure</title>
+<style>
+:root{color-scheme:dark;--bg:#140f08;--panel:#1f1810;--panel2:#2a2115;--line:#41331c;--text:#f4ecdd;--muted:#b3a284;--accent:#f0b429;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#3a2c10 0,transparent 34rem),radial-gradient(ellipse at 8% 30%,#26331f 0,transparent 30rem),var(--bg);color:var(--text);font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,system-ui,sans-serif;line-height:1.9}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+.skip{position:absolute;top:-3rem;right:1rem;background:var(--accent);color:#1c1404;padding:8px 14px;border-radius:8px;z-index:20}.skip:focus{top:12px}
+.top{border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);padding:8px 18px;display:flex;justify-content:space-between;gap:12px}.top b{color:var(--accent);letter-spacing:.1em;direction:ltr}
+.header{position:sticky;top:0;z-index:10;background:#140f08EF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;direction:ltr;letter-spacing:.08em}
+.mark{width:38px;height:38px;border:1px solid var(--accent);border-radius:11px;display:grid;place-items:center;color:var(--accent);font-size:20px}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:0;text-align:right}
+.navlinks{display:flex;gap:20px;color:#cfc2a8;font-size:12px}.navlinks a:hover{color:var(--accent)}
+.nav-cta{border:1px solid #6f5a30;border-radius:999px;padding:7px 12px;color:var(--accent);font-size:12px}
+.hero{padding:74px 0 52px}.eyebrow{font:11px system-ui;letter-spacing:.18em;color:var(--accent);direction:ltr;text-align:right}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.35;margin:10px 0 16px}.hero p{color:var(--muted);max-width:760px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.pill{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:4px 14px;font-size:12px}
+.cta{display:inline-block;background:var(--accent);color:#1c1404;font-weight:800;border-radius:12px;padding:12px 26px;margin-left:10px}
+.section{padding:48px 0}.section.alt{background:#1a1409;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 8px}.lead{color:var(--muted);margin:0 0 28px;max-width:780px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card .num{font:700 12px system-ui;color:var(--accent);letter-spacing:.2em;direction:ltr;text-align:right}
+.card h3{margin:6px 0 8px;font-size:19px}.card p{color:var(--muted);font-size:14px;margin:0}
+.card ul{color:var(--muted);font-size:13px;padding-right:18px}.card li{margin:4px 0}
+.card:hover{border-color:var(--accent)}
+code{direction:ltr;display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:0 7px;font-size:12px;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid var(--line);padding:10px 14px;text-align:right}th{background:var(--panel2);color:var(--accent)}td{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+footer a{color:var(--accent)}
+@media(max-width:640px){.navlinks{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">پرش به محتوای اصلی</a>
+<div class="top"><span>Zand CE · Systems &amp; Infrastructure</span><b>zand-ce-roadmap-linux</b></div>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="#top"><span class="mark">🐧</span><span>LINUX<small>لینوکس و ماشین شخصی</small></span></a>
+<nav class="navlinks"><a href="#roadmap">مسیر یادگیری</a><a href="#projects">پروژه‌های عملی</a><a href="#rules">قانون‌های کار</a><a href="#sources">منابع</a></nav>
+<a class="nav-cta" href="https://github.com/Shaiinarab/zand-ce-roadmap-linux">GitHub</a>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+<p class="eyebrow">LINUX ROADMAP · OWN THE MACHINE</p>
+<h1>لینوکس را حفظ نکن؛<br>ماشینت را بشناس.</h1>
+<p>این نقشه‌راه مالک یک موضوع واحد است: لینوکس روزمره و حرفه‌ای روی ماشین خودت؛ از نصب امن و شل تا کاربران و مجوزها، بسته‌ها، سرویس‌ها، شبکه لینوکس و اسکریپت‌نویسی. معیار پایان هر مرحله یک artifact قابل نشان دادن است. اول روی ماشین مجازی، با snapshot؛ بعد روی فلز واقعی، با backup.</p>
+<div class="pills"><span class="pill">Shell &amp; Files</span><span class="pill">Users &amp; Permissions</span><span class="pill">Packages</span><span class="pill">systemd</span><span class="pill">Linux Networking</span><span class="pill">Bash Scripting</span></div>
+<a class="cta" href="#roadmap">شروع مسیر</a>
+<a class="nav-cta" href="https://shaiinarab.github.io/zand-ce-hub/">بازگشت به هاب</a>
+</div></section>
+
+<section class="section" id="roadmap"><div class="wrap">
+<h2>مسیر یادگیری — هشت مرحله و یک پایانی</h2>
+<p class="lead">هر مرحله روی قبلی سوار می‌شود و با خروجی تمام می‌شود که بتوانی رویش انگشت بگذاری.</p>
+<div class="grid">
+
+<article class="card"><p class="num">STAGE 00</p><h3>نقشه سیستم</h3>
+<p>کرنل در برابر userspace، توزیع یعنی چه، دسکتاپ در برابر سرور، و این‌که چرا اول VM.</p>
+<ul><li>نقشه یک‌صفحه‌ای ماشین نمونه</li><li>دلیل انتخاب Debian در برابر Arch</li></ul>
+<p>خروجی: یک صفحه نقشه + تصمیم مستند توزیع.</p></article>
+
+<article class="card"><p class="num">STAGE 01</p><h3>نصب و بوت امن</h3>
+<p>UEFI، پارتیشن‌بندی، swap، و قانون طلایی: backup قبل از هر تغییر برگشت‌ناپذیر.</p>
+<ul><li>نصب در VM با snapshot</li><li>برنامه بازگشت نوشته‌شده قبل از نصب فلزی</li></ul>
+<p>خروجی: نصب VM سالم با روش بازیابی مستند.</p></article>
+
+<article class="card"><p class="num">STAGE 02</p><h3>شل و فایل‌سیستم</h3>
+<p>bash، مسیرها، مجوزهای مسیر، لینک‌ها، و ابزارهای متنی کوچک که بزرگ‌ترین کارها را می‌کنند.</p>
+<ul><li>وظایف فایلی فقط با شل</li><li>بازی Bandit از OverTheWire تا سطح مشخص</li></ul>
+<p>خروجی: پرونده تمرین‌های شل بدون حتی یک کلیک.</p></article>
+
+<article class="card"><p class="num">STAGE 03</p><h3>کاربران و دسترسی</h3>
+<p><code>uid/gid</code>، <code>sudo</code> و اصل کمترین دسترسی؛ ماشینت نباید به هر برنامه‌ای همه‌چیز بدهد.</p>
+<ul><li>کاربر محدود در برابر root</li><li>اثبات عملیِ رد شدن دسترسی</li></ul>
+<p>خروجی: کاربر محدودی که نمی‌تواند فایل محافظت‌شده را بخواند.</p></article>
+
+<article class="card"><p class="num">STAGE 04</p><h3>بسته‌ها و به‌روزرسانی</h3>
+<p>مخزن رسمی، امنیت به‌روزرسانی، و فرق بسته سیستمی با Flatpak.</p>
+<ul><li>نصب و حذف تمیز از مخزن رسمی</li><li>گزارش به‌روزرسانی‌های امنیتی معلق</li></ul>
+<p>خروجی: گزارش <code>apt list --upgradable</code> با تفسیر هر سطر.</p></article>
+
+<article class="card"><p class="num">STAGE 05</p><h3>فرآیندها و سرویس‌ها</h3>
+<p>چه چیزی در حال اجراست، <code>systemctl</code> چه می‌گوید، و <code>journalctl</code> حقیقت را کجا نگه می‌دارد.</p>
+<ul><li>ساخت یک سرویس systemd ساده</li><li>خواندن لاگ به‌جای حدس‌زدن</li></ul>
+<p>خروجی: سرویس شخصی با لاگ خوانده‌شده و تفسیرشده.</p></article>
+
+<article class="card"><p class="num">STAGE 06</p><h3>شبکه لینوکس</h3>
+<p>شبکه ماشین خودت: <code>ip</code>، <code>ss</code>، DNS و فایروال پایه؛ پایه مرحله ششم <a href="https://shaiinarab.github.io/zand-ce-roadmap-networking/">نقشه‌راه شبکه</a>.</p>
+<ul><li>فهرست پورت‌های باز و دلیل هرکدام</li><li>قانون پایه <code>nftables</code></li></ul>
+<p>خروجی: جدول «چه کسی به چه پورتی گوش می‌دهد».</p></article>
+
+<article class="card"><p class="num">STAGE 07</p><h3>اسکریپت و اتوماسیون</h3>
+<p>bash امن با <code>set -euo pipefail</code>، idempotency، و dotfiles در Git.</p>
+<ul><li>اسکریپت backup با لاگ</li><li>تست بازیابی واقعی، نه ادعا</li></ul>
+<p>خروجی: اسکریپت زمان‌دار + بازیابی اثبات‌شده.</p></article>
+
+<article class="card"><p class="num">CAPSTONE</p><h3>سرور آزمایشگاهی امن</h3>
+<p>همه چیز با هم: نصب تمیز، کاربر محدود، SSH فقط با کلید، فایروال، یک سرویس، backup.</p>
+<ul><li>چک‌لیست سخت‌سازی یک‌صفحه‌ای</li><li>گزارش لاگ و تصمیم‌ها</li></ul></article>
+
+</div></div></section>
+
+<section class="section alt" id="projects"><div class="wrap">
+<h2>پروژه‌های عملی</h2>
+<p class="lead">هر پروژه یک ماشین واقعی‌تر از قبلی می‌خواهد؛ این عمدی است.</p>
+<table>
+<tr><th>پروژه</th><th>چه می‌سازی</th><th>مهارت اثبات‌شده</th></tr>
+<tr><td>Dotfiles در Git</td><td>کل پیکربندی با یک اسکریپت نصب روی ماشین تازه</td><td>Shell، Git</td></tr>
+<tr><td>Backup Script</td><td>اسکریپت زمان‌دار با لاگ و چرخش نسخه</td><td>Bash، پایداری</td></tr>
+<tr><td>Lab Server</td><td>VM با SSH کلیدی، فایروال و سرویس HTTP داخلی</td><td>Hardening پایه</td></tr>
+<tr><td>Log Reader</td><td>خلاصه و دسته‌بندی خطاهای journal هفته اخیر</td><td>systemd، متن</td></tr>
+<tr><td>Permission Audit</td><td>گزارش world-writableها و اصلاح مستند</td><td>مجوزها، امنیت</td></tr>
+</table>
+</div></section>
+
+<section class="section" id="rules"><div class="wrap">
+<h2>قانون‌های کار در این مسیر</h2>
+<div class="grid">
+<article class="card"><h3>VM اول، فلز بعد</h3><p>هر آزمایش روی ماشین مجازی با snapshot. مهاجرت به نصب واقعی فقط با backup کامل و برنامه بازگشت.</p></article>
+<article class="card"><h3>منبع را بخوان</h3><p><code>man</code> همان دستور است؛ عادت به خواندنش نصف مسیر است. حدس‌زدن بدون خواندن خطا ممنوع.</p></article>
+<article class="card"><h3>هر ادعا با خروجی</h3><p>«کار می‌کند» یعنی یک خروجی دستور که اثباتش کند: وضعیت سرویس، پاسخ <code>curl</code>، یا خط لاگ.</p></article>
+<article class="card"><h3>اسکریپت، نه دستور پراکنده</h3><p>کار تکراریِ سوم تبدیل به اسکریپت در Git می‌شود؛ راز هرگز در اسکریپت اشتراکی نمی‌رود.</p></article>
+</div></div></section>
+
+<section class="section alt" id="sources"><div class="wrap">
+<h2>منابع</h2>
+<div class="grid">
+<article class="card"><h3>Debian Handbook</h3><p>مرجع رایگان نصب و اداره Debian؛ دقیقاً روی توزیعی که از آن شروع می‌کنی.</p></article>
+<article class="card"><h3>Arch Wiki</h3><p>حتی اگر Arch نصب نکنی، برای فهم «چرا»‌ها بهترین مرجع جامعه کاربری لینوکس است.</p></article>
+<article class="card"><h3>OverTheWire · Bandit</h3><p>بازی خط فرمان از سطح صفر؛ بهترین گرم‌کردن عملی مراحل ۲ و ۳.</p></article>
+<article class="card"><h3>How Linux Works</h3><p>Brian Ward؛ وقتی از «دستور را چطور بزنم» به «سیستم چطور کار می‌کند» رسیدی.</p></article>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">Zand CE · <a href="https://shaiinarab.github.io/zand-ce-hub/">هاب Zand CE</a> · <a href="https://github.com/Shaiinarab/zand-ce-roadmap-linux">مخزن در GitHub</a> · خواهر: <a href="https://shaiinarab.github.io/zand-ce-roadmap-networking/">Networking</a> · <a href="https://shaiinarab.github.io/zand-ce-event-bootcraft/">Bootcraft</a></div></footer>
+</body>
+</html>
