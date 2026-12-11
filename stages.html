@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#021632">
+<meta name="description" content="نقشه‌راه لینوکس در اکوسیستم SACE؛ از نصب امن و شل تا کاربران، بسته‌ها، سرویس‌های systemd، شبکه لینوکس، اسکریپت‌نویسی و سرور آزمایشگاهی امن.">
+<meta property="og:title" content="Linux Roadmap | SACE Systems & Infrastructure">
+<meta property="og:description" content="لینوکس را حفظ نکن؛ ماشینت را بشناس. از اولین بوت تا سرور آزمایشگاهی امن.">
+<meta property="og:url" content="https://shaiinarab.github.io/sace-roadmap-linux/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://shaiinarab.github.io/sace-roadmap-linux/">
+<title>Linux Roadmap | SACE Systems & Infrastructure — نقشهٔ مراحل</title>
+<style>
+:root{color-scheme:dark;--bg:#021632;--panel:#1f1810;--panel2:#2a2115;--line:#41331c;--text:#f4ecdd;--muted:#b3a284;--accent:#f0b429;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#3a2c10 0,transparent 34rem),radial-gradient(ellipse at 8% 30%,#26331f 0,transparent 30rem),var(--bg);color:var(--text);font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,system-ui,sans-serif;line-height:1.9}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+.skip{position:absolute;top:-3rem;right:1rem;background:var(--accent);color:#1c1404;padding:8px 14px;border-radius:8px;z-index:20}.skip:focus{top:12px}
+.top{border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);padding:8px 18px;display:flex;justify-content:space-between;gap:12px}.top b{color:var(--accent);letter-spacing:.1em;direction:ltr}
+.header{position:sticky;top:0;z-index:10;background:#021632EF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;direction:ltr;letter-spacing:.08em}
+.mark{width:38px;height:38px;border:1px solid var(--accent);border-radius:11px;display:grid;place-items:center;color:var(--accent);font-size:20px}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:0;text-align:right}
+.navlinks{display:flex;gap:20px;color:#cfc2a8;font-size:12px}.navlinks a:hover{color:var(--accent)}
+.nav-cta{border:1px solid #6f5a30;border-radius:999px;padding:7px 12px;color:var(--accent);font-size:12px}
+.hero{padding:74px 0 52px}.eyebrow{font:11px system-ui;letter-spacing:.18em;color:var(--accent);direction:ltr;text-align:right}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.35;margin:10px 0 16px}.hero p{color:var(--muted);max-width:760px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.pill{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:4px 14px;font-size:12px}
+.cta{display:inline-block;background:var(--accent);color:#1c1404;font-weight:800;border-radius:12px;padding:12px 26px;margin-left:10px}
+.section{padding:48px 0}.section.alt{background:#1a1409;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 8px}.lead{color:var(--muted);margin:0 0 28px;max-width:780px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card .num{font:700 12px system-ui;color:var(--accent);letter-spacing:.2em;direction:ltr;text-align:right}
+.card h3{margin:6px 0 8px;font-size:19px}.card p{color:var(--muted);font-size:14px;margin:0}
+.card ul{color:var(--muted);font-size:13px;padding-right:18px}.card li{margin:4px 0}
+.card:hover{border-color:var(--accent)}
+code{direction:ltr;display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:0 7px;font-size:12px;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid var(--line);padding:10px 14px;text-align:right}th{background:var(--panel2);color:var(--accent)}td{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+footer a{color:var(--accent)}
+@media(max-width:640px){.navlinks{display:none}}
+</style>
+<link rel="stylesheet" href="./assets/sace-pathway.css"></head>
+<body>
+<a class="skip" href="#main">پرش به محتوای اصلی</a>
+<div class="top"><span>SACE · Systems &amp; Infrastructure</span><b>sace-roadmap-linux</b></div>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="#top"><span class="mark">🐧</span><span>LINUX<small>لینوکس و ماشین شخصی</small></span></a>
+<nav class="navlinks"><a href="index.html">مسیر یادگیری</a><a href="index.html#projects">پروژه‌های عملی</a><a href="index.html#rules">قانون‌های کار</a><a href="index.html#sources">منابع</a></nav>
+<a class="nav-cta" href="https://github.com/Shaiinarab/sace-roadmap-linux">GitHub</a>
+</div></header>
+
+<nav class="sace-bar" aria-label="ناوبری مسیر"><a href="#start-here"><span class="n">01</span>شروع</a><a href="index.html"><span class="n">02</span>نقشه</a><a href="index.html#sace-diag"><span class="n">03</span>آزمون تشخیصی</a><a href="index.html#next-steps"><span class="n">04</span>ادامه</a><a href="index.html#sources"><span class="n">05</span>منابع</a></nav>
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+<p class="eyebrow">LINUX ROADMAP · OWN THE MACHINE</p>
+<h1>لینوکس را حفظ نکن؛<br>ماشینت را بشناس.</h1>
+<p>این نقشه‌راه مالک یک موضوع واحد است: لینوکس روزمره و حرفه‌ای روی ماشین خودت؛ از نصب امن و شل تا کاربران و مجوزها، بسته‌ها، سرویس‌ها، شبکه لینوکس و اسکریپت‌نویسی. معیار پایان هر مرحله یک artifact قابل نشان دادن است. اول روی ماشین مجازی، با snapshot؛ بعد روی فلز واقعی، با backup.</p>
+<div class="pills"><span class="pill">Shell &amp; Files</span><span class="pill">Users &amp; Permissions</span><span class="pill">Packages</span><span class="pill">systemd</span><span class="pill">Linux Networking</span><span class="pill">Bash Scripting</span></div>
+<a class="cta" href="#roadmap">شروع مسیر</a>
+<a class="nav-cta" href="https://shaiinarab.github.io/sace-hub/">بازگشت به هاب</a>
+</div></section><section class="sace-start" id="start-here"><p class="sace-eyebrow">SACE START HERE</p><h2>قبل از شروع «لینوکس» — این‌ها را چک کن</h2><p class="sace-sub">این کارت نقطهٔ شروع صادقانهٔ مسیر است: اگر پیش‌نیازها را داری شروع کن، اگر نداری همین‌جا مسیر جایگزین را می‌بینی. بعد از آن هم یک آزمون تشخیصی پایین صفحه هست که جایت را دقیق می‌گوید.</p><ul class="sace-reqs"><li><b>یک لپ‌تاپ معمولی</b><span>حداقل ۸ گیگ رم برای VM؛ دیسک شخصی‌ات دست نمی‌خورد، همه‌چیز اول در VM.</span></li><li><b>اینترنت برای دانلود ISO و بسته‌ها</b><span>镜像 رسمی توزیع (مثلاً Debian) + چک‌سم؛ حدود ۲ تا ۴ گیگ دانلود اولیه.</span></li><li><b>هیچ دانش قبلی لینوکس لازم نیست</b><span>مرحلهٔ ۰ از نقشهٔ سیستم شروع می‌کند؛ اگر ویندوز بلدی کافی است.</span></li><li><b>یک فلش USB (اختیاری، بعداً)</b><span>فقط وقتی نصب روی فلز واقعی را در VM یاد گرفتی؛ با تأیید ناظر دوم.</span></li></ul><div class="sace-meta"><span class="sace-tag">شروع: کاملاً مبتدی</span><span class="sace-tag">۸ مرحله + پایانی</span><span class="sace-tag">خروجی هر مرحله: artifact</span><span class="sace-tag">کاملاً رایگان و آفلاین‌پذیر</span></div></section>
+
+<section class="section" id="roadmap"><div class="wrap">
+<h2>مسیر یادگیری — هشت مرحله و یک پایانی</h2>
+<p class="lead">هر مرحله روی قبلی سوار می‌شود و با خروجی تمام می‌شود که بتوانی رویش انگشت بگذاری. سطح ورود هر مرحله مشخص است: مراحل صفر و یک مبتدی‌اند، دو تا پنج میانی، شش و هفت پیشرفته.</p>
+<div class="grid">
+
+<article class="card"><p class="num">STAGE 00</p><h3>نقشه سیستم <span class="pill">مبتدی</span></h3>
+<p>کرنل در برابر userspace، توزیع یعنی چه، دسکتاپ در برابر سرور، و این‌که چرا اول VM.</p>
+<ul><li>نقشه یک‌صفحه‌ای ماشین نمونه</li><li>دلیل انتخاب Debian در برابر Arch</li></ul>
+<p>خروجی: یک صفحه نقشه + تصمیم مستند توزیع.</p></article>
+
+<article class="card"><p class="num">STAGE 01</p><h3>نصب و بوت امن <span class="pill">مبتدی تا میانی</span></h3>
+<p>زنجیره بوت از روشن‌شدن تا محیط کاربر: POST، UEFI در برابر BIOS قدیمی، Secure Boot و TPM، ترتیب بوت و NVRAM. زبان دیسک: GPT در برابر MBR، ESP، MSR، Recovery و Swap. رسانه نصب از Image معتبر با بررسی checksum، اجرای Live بدون نوشتن روی دیسک، و نصب کنترل‌شده فقط روی VM دورریختنی یا دیسک آزمایشگاهی مجاز. این مرحله ادغام رویداد سابق Bootcraft است: قانونش همان است — هیچ نصب یا تغییر بوت‌لودری روی دستگاه شخصی انجام نمی‌شود.</p>
+<ul><li>نمودار boot chain ماشین نمونه</li><li>تحلیل طرح دیسک نمونه بدون تغییر دیسک (GPT/MBR/ESP)</li><li>ساخت رسانه نصب معتبر و چک‌لیست صحت آن</li><li>نصب در VM با snapshot و برنامه بازگشت نوشته‌شده</li></ul>
+<p>خروجی: نصب VM سالم + نمودار boot chain + برنامه بازگشت مستند.</p></article>
+
+<article class="card"><p class="num">STAGE 02</p><h3>شل و فایل‌سیستم <span class="pill">میانی</span></h3>
+<p>bash، مسیرها، مجوزهای مسیر، لینک‌ها، و ابزارهای متنی کوچک که بزرگ‌ترین کارها را می‌کنند.</p>
+<ul><li>وظایف فایلی فقط با شل</li><li>بازی Bandit از OverTheWire تا سطح مشخص</li></ul>
+<p>خروجی: پرونده تمرین‌های شل بدون حتی یک کلیک.</p></article>
+
+<article class="card"><p class="num">STAGE 03</p><h3>کاربران و دسترسی <span class="pill">میانی</span></h3>
+<p><code>uid/gid</code>، <code>sudo</code> و اصل کمترین دسترسی؛ ماشینت نباید به هر برنامه‌ای همه‌چیز بدهد.</p>
+<ul><li>کاربر محدود در برابر root</li><li>اثبات عملیِ رد شدن دسترسی</li></ul>
+<p>خروجی: کاربر محدودی که نمی‌تواند فایل محافظت‌شده را بخواند.</p></article>
+
+<article class="card"><p class="num">STAGE 04</p><h3>بسته‌ها و به‌روزرسانی <span class="pill">میانی</span></h3>
+<p>مخزن رسمی، امنیت به‌روزرسانی، و فرق بسته سیستمی با Flatpak.</p>
+<ul><li>نصب و حذف تمیز از مخزن رسمی</li><li>گزارش به‌روزرسانی‌های امنیتی معلق</li></ul>
+<p>خروجی: گزارش <code>apt list --upgradable</code> با تفسیر هر سطر.</p></article>
+
+<article class="card"><p class="num">STAGE 05</p><h3>فرآیندها و سرویس‌ها <span class="pill">میانی تا پیشرفته</span></h3>
+<p>چه چیزی در حال اجراست، <code>systemctl</code> چه می‌گوید، و <code>journalctl</code> حقیقت را کجا نگه می‌دارد. بازیابی بوت هم این‌جاست: وقتی GRUB خراب شد، از Live USB با <code>chroot</code> وارد سیستم شو، <code>grub-install</code> و <code>update-grub</code> را روی دیسک درست اجرا کن و بوت را برگردان — فقط روی VM یا دیسک آزمایشگاهی.</p>
+<ul><li>ساخت یک سرویس systemd ساده</li><li>خواندن لاگ به‌جای حدس‌زدن</li><li>سناریوی خرابی GRUB در VM و بازیابی آن</li></ul>
+<p>خروجی: سرویس شخصی با لاگ خوانده‌شده و تفسیرشده.</p></article>
+
+<article class="card"><p class="num">STAGE 06</p><h3>شبکه لینوکس <span class="pill">پیشرفته</span></h3>
+<p>شبکه ماشین خودت: <code>ip</code>، <code>ss</code>، DNS و فایروال پایه؛ پایه مرحله ششم <a href="https://shaiinarab.github.io/sace-roadmap-networking/">نقشه‌راه شبکه</a>.</p>
+<ul><li>فهرست پورت‌های باز و دلیل هرکدام</li><li>قانون پایه <code>nftables</code></li></ul>
+<p>خروجی: جدول «چه کسی به چه پورتی گوش می‌دهد».</p></article>
+
+<article class="card"><p class="num">STAGE 07</p><h3>اسکریپت و اتوماسیون <span class="pill">پیشرفته</span></h3>
+<p>bash امن با <code>set -euo pipefail</code>، idempotency، و dotfiles در Git.</p>
+<ul><li>اسکریپت backup با لاگ</li><li>تست بازیابی واقعی، نه ادعا</li></ul>
+<p>خروجی: اسکریپت زمان‌دار + بازیابی اثبات‌شده.</p></article>
+
+<article class="card"><p class="num">CAPSTONE</p><h3>سرور آزمایشگاهی امن</h3>
+<p>همه چیز با هم: نصب تمیز، کاربر محدود، SSH فقط با کلید، فایروال، یک سرویس، backup.</p>
+<ul><li>چک‌لیست سخت‌سازی یک‌صفحه‌ای</li><li>گزارش لاگ و تصمیم‌ها</li></ul></article>
+
+</div></div></section><p class="muted" style="margin:2rem 0"><a href="index.html">← برگشت به صفحهٔ اصلی مسیر</a> · <a href="index.html#sace-diag">آزمون تشخیصی</a> · <a href="index.html#next-steps">ادامهٔ مسیر</a></p></main>
+
+<footer><div class="wrap">SACE · <a href="https://shaiinarab.github.io/sace-hub/">هاب SACE</a> · <a href="https://github.com/Shaiinarab/sace-roadmap-linux">مخزن در GitHub</a> · خواهرها: <a href="https://shaiinarab.github.io/sace-roadmap-networking/">Networking</a>، <a href="https://shaiinarab.github.io/sace-roadmap-windows/">Windows</a>، <a href="https://shaiinarab.github.io/sace-roadmap-special-ops/">Special Ops</a></div></footer>
+<script>window.SACE_DIAG={"title": "آزمون تشخیصی مسیر — اول جایت را پیدا کن، بعد شروع کن", "intro": "به هر مرحله‌ای که بلد نیستی صادقانه «نمی‌دانم» بزن. نتیجه می‌گوید: تازه شروع می‌کنی، وسط مسیری، در آخرین ایستگاهی، یا روی یک مفهوم مشخص گیر کرده‌ای — و دقیقاً همان مفهوم کجاست.", "stages": [{"num": "00", "title": "نقشه سیستم", "qs": [{"q": "کرنل (kernel) دقیقاً چه کاری می‌کند؟", "opts": ["رابط گرافیکی را می‌کشد", "مدیریت سخت‌افزار و تخصیص منابع بین برنامه‌ها", "اینترنت را وصل می‌کند", "فایل‌ها را رمزنگاری می‌کند"], "a": 1, "concept": "نقش کرنل در برابر userspace"}, {"q": "«توزیع» (distro) یعنی چه؟", "opts": ["فقط یک اسم تجاری", "کرنل جداگانه‌ای که از صفر نوشته شده", "ترکیب آمادهٔ کرنل + بسته‌ها + مدیر بسته + سیاست به‌روزرسانی", "نسخهٔ کرنل ویندوز برای لینوکس"], "a": 2, "concept": "تعریف توزیع و اجزای آن"}]}, {"num": "01", "title": "نصب و بوت امن", "qs": [{"q": "ترتیب درست زنجیرهٔ بوت در UEFI کدام است؟", "opts": ["GRUB ← کرنل ← POST ← UEFI", "POST ← UEFI ← بوت‌لودر ← کرنل ← systemd", "systemd ← UEFI ← کرنل", "POST ← GRUB ← UEFI ← کرنل"], "a": 1, "concept": "ترتیب boot chain در UEFI"}, {"q": "ESP روی دیسک GPT چه نقشی دارد؟", "opts": ["پارتیشن داده‌های کاربر", "پارتیشن سیستمی EFI که بوت‌لودر در آن است", "محل قرار گرفتن GRUB.cfg کاربر", "همان Swap جدید"], "a": 1, "concept": "نقش ESP و پارتیشن‌بندی GPT"}]}, {"num": "02", "title": "شل و فایل‌سیستم", "qs": [{"q": "برای دیدن همهٔ فایل‌های پنهان (dotfiles) یک پوشه کدام گزینه درست است؟", "opts": ["ls -a", "ls -h hidden", "ls --dot", "فایل پنهان قابل دیدن نیست"], "a": 0, "concept": "گزینهٔ ‎-a‎ در ls"}, {"q": "`cd ..` از کجا به کجا می‌رود؟", "opts": ["یک پوشه جلوتر", "پوشهٔ خانه", "پوشهٔ جاری", "یک پوشه به عقب (parent)"], "a": 3, "concept": "مسیر نسبی و ‎..‎"}]}, {"num": "03", "title": "کاربران و دسترسی", "qs": [{"q": "عدد ۷۵۵ برای مجوز یک پوشه یعنی چه؟", "opts": ["فقط مالک می‌خواند", "مالک: خواندن/نوشتن/اجرا؛ بقیه: خواندن و اجرا", "همه: خواندن/نوشتن/اجرا", "مالک: هیچ؛ بقیه: همه"], "a": 1, "concept": "خواندن بیت‌های مجوز (rwx)"}, {"q": "چرا نباید کارهای روزمره را با root انجام داد؟", "opts": ["root کند است", "اصل کمترین دسترسی: خطای یک برنامه کل سیستم را می‌گیرد", "root از اینترنت وصل نمی‌شود", "دستورات root کار نمی‌کنند"], "a": 1, "concept": "اصل least privilege و sudo"}]}, {"num": "04", "title": "بسته‌ها و به‌روزرسانی", "qs": [{"q": "«مخزن رسمی» (repository) چرا مهم است؟", "opts": ["سرعت دانلود بیشتر است", "بسته‌ها امضاشده و از منبع مالک توزیع می‌آیند", "لازم نیست نصب شوند", "فقط برای کشور خاصی است"], "a": 1, "concept": "اعتماد به مخزن رسمی و امضا"}, {"q": "تفاوت اصلی بستهٔ سیستمی (deb) با Flatpak چیست؟", "opts": ["Flatpak همیشه سریع‌تر است", "deb با مدیر بستهٔ سیستم یکپارچه است؛ Flatpak سَندباکس و runtime جدا دارد", "deb فقط روی سرور است", "Flatpak نیاز به کرنل جدا دارد"], "a": 1, "concept": "deb در برابر Flatpak"}]}, {"num": "05", "title": "فرآیندها و سرویس‌ها", "qs": [{"q": "برای دیدن خطاهای اخیر یک سرویس کدام دستور درست است؟", "opts": ["systemctl error nginx", "journalctl -u nginx", "cat /var/log/nginx/error روی همه سیستم‌ها", "systemd status --errors"], "a": 1, "concept": "خواندن لاگ با journalctl"}, {"q": "`systemctl status sshd` چه چیزی نشان می‌دهد؟", "opts": ["کد منبع سرویس", "وضعیت اجرا، PID و خطاهای اخیر همان واحد", "تنظیمات شبکه", "همهٔ سرویس‌های سیستم"], "a": 1, "concept": "واحدهای systemd و وضعیت آنها"}]}, {"num": "06", "title": "شبکه لینوکس", "qs": [{"q": "برای دیدن پورت‌های در حال گوش دادن کدام ابزار درست است؟", "opts": ["netstat قدیمی همیشه", "ss -tlnp", "ping localhost", "ip route"], "a": 1, "concept": "ss و پورت‌های باز"}, {"q": "فایروال پایهٔ nftables چه کاری می‌کند؟", "opts": ["سرعت اینترنت را زیاد می‌کند", "اجازه/رد ترافیک بر اساس قانون روی پورت و IP", "فایل‌ها را رمز می‌کند", "DNS را کش می‌کند"], "a": 1, "concept": "نقش فایروال پایه"}]}, {"num": "07", "title": "اسکریپت و اتوماسیون", "qs": [{"q": "`set -euo pipefail` در ابتدای اسکریپت bash یعنی چه؟", "opts": ["فقط برای زیبایی کد", "با اولین خطا متوقف شو؛ متغیر تعریف‌نشده خطاست؛ خطای pipe کل خط را می‌کشد", "اسکریپت را سریع‌تر می‌کند", "باعث می‌شود لاگ ننویسم"], "a": 1, "concept": "set -euo pipefail و سخت‌گیری اسکریپت"}, {"q": "«idempotent بودن» یک اسکریپت یعنی چه؟", "opts": ["هر بار اجرا سریع‌تر شود", "اجرای دوباره روی سیستم آماده همان نتیجه را بدهد و خرابش نکند", "بدون اینترنت کار کند", "فقط روی سرور کار کند"], "a": 1, "concept": "مفهوم idempotency"}]}, {"num": "CAP", "title": "سرور آزمایشگاهی امن", "qs": [{"q": "در پایانی، SSH چرا فقط با کلید و نه پسورد؟", "opts": ["پسورد در SSH کار نمی‌کند", "حملهٔ brute-force روی پسورد جواب نمی‌دهد و کلید قوی‌تر است", "کلید همیشه سریع‌تر است", "SSH پسورد قبول نمی‌کند"], "a": 1, "concept": "سخت‌سازی SSH با کلید"}]}], "nextLinks": [{"t": "سرور خانگی شخصی (Home Server)", "href": "https://shaiinarab.github.io/sace-roadmap-linux/#projects", "d": "لینوکس روی یک مینی‌پی‌سی یا لپ‌تاپ قدیمی؛ فایل، رسانه و بک‌آپ خانه‌ات روی آن."}, {"t": "شبکه را عمیق‌تر بفهم", "href": "https://shaiinarab.github.io/sace-roadmap-networking/", "d": "مرحلهٔ ۶ این مسیر فقط سطح ماشین خودت بود؛ کل شبکه و روتینگ در مسیر شبکه است."}, {"t": "عملیات و خط لولهٔ انتشار", "href": "https://shaiinarab.github.io/sace-roadmap-special-ops/", "d": "وقتی سرویس ساختی، نگه‌داشتن و تحویل خودکارش در Special Ops است."}, {"t": "کارگاه: وب مقاوم و آفلاین", "href": "https://shaiinarab.github.io/sace-hub/programs/", "d": "سایت/سرویس روی همین لینوکس میزبانی کن؛ بدون وابستگی به ابر خارجی."}]};</script><script src="./assets/sace-diag.js"></script></body>
+</html>
