@@ -106,3 +106,10 @@
 ## اتصال به اکوسیستم SACE
 
 این مسیر مستقل و خودخوان است اما با نقشه‌های خواهر پیوند دارد: [Networking Roadmap](https://shaiinarab.github.io/sace-roadmap-networking/) برای شبکه، [Web3 Roadmap](https://shaiinarab.github.io/sace-roadmap-web3/) و [FinTech Roadmap](https://shaiinarab.github.io/sace-roadmap-fintech/) برای شاخه مالی [SACE](https://shaiinarab.github.io/sace-hub/)، و [Windows Roadmap](https://shaiinarab.github.io/sace-roadmap-windows/) و [Special Ops](https://shaiinarab.github.io/sace-roadmap-special-ops/) برای زیرساخت و عملیات؛ بوت و نصب (Bootcraft سابق) در مرحله ۱ این مسیر ادغام شده است. هاب [SACE](https://shaiinarab.github.io/sace-hub/) نقطه ورود همه مسیرها است.
+
+## یادگیری در عصر هوش مصنوعی
+
+- `AI-LEARNING.md` — راهنمای یادگیری با هوش مصنوعی به عنوان معلم و منتقد، نه ماشین جواب.
+- `wants/README.md` — کارهای باز پژوهشی و محتوایی؛ هر دستیار هوش مصنوعی با دسترسی وب می‌تواند آن‌ها را پر کند.
+- `wants/wants.json` — همان کارها به شکل ماشین‌خوان.
+- `llms.txt` — نقشه کوتاه سایت برای دستیارهای هوش مصنوعی.
